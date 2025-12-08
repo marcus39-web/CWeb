@@ -1,0 +1,22 @@
+[
+  {
+    "PersonId": 1,
+    "Lastname": "Müller",
+    "Firstname": "Max",
+    "Birthday": "1970-03-04T00:00:00",
+    "Gender": "m",
+    "AdressId": 1,
+    "Adress": {
+      "AdressId": 1,
+      "City": "Erfurt",
+      "Zip": "99084",
+      "Street": "Maximilian-Welsch-Str.",
+      "No": "2a",
+      "FedId": 16,
+      "FedState": {
+        "FedId": 16,
+        "FedName": "Thüringen"
+      }
+    }
+  }
+]

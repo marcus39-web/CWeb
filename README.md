@@ -1,9 +1,9 @@
 # 🌍 CWeb – Simple Places Viewer (ASP.NET Core MVC)
 
-![GitHub repo size](https://img.shields.io/github/repo-size/USERNAME/CWeb)
-![GitHub language count](https://img.shields.io/github/languages/count/USERNAME/CWeb)
-![GitHub top language](https://img.shields.io/github/languages/top/USERNAME/CWeb)
-![License](https://img.shields.io/github/license/USERNAME/CWeb)
+![GitHub repo size](https://img.shields.io/github/repo-size/nrain116/CWeb)
+![GitHub language count](https://img.shields.io/github/languages/count/nrain116/CWeb)
+![GitHub top language](https://img.shields.io/github/languages/top/nrain116/CWeb)
+![License](https://img.shields.io/github/license/nrain116/CWeb)
 
 A beginner-friendly ASP.NET Core MVC project that displays vacation destinations (“Urlaubsorte”) using models, controllers, views, and partial views.  
 
