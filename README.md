@@ -22,6 +22,7 @@ This project is ideal for learning MVC, Razor views, partials, and C# model bind
 
 ## 🏗️ Project Structure
 
+```
 CWeb/
 ├── Controllers/
 │   └── HomeController.cs
@@ -37,7 +38,7 @@ CWeb/
     ├── css/
     ├── images/
     └── js/
-
+```
 
 
 ---
