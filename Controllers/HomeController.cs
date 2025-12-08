@@ -22,6 +22,15 @@ namespace CWeb.Controllers
             return View(items);
         }
 
+        public IActionResult Person()
+        {
+            string pathData = "Data/adresses.json";
+            string jsonText = System.IO.File.ReadAllText(pathData, System.Text.Encoding.UTF8);
+            var items = JsonSerializer.Deserialize<List<PersonModel>>(jsonText);
+            return View(items);
+        }
+
+
         public IActionResult Privacy()
         {
             return View();
