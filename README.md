@@ -24,15 +24,20 @@ This project is ideal for learning MVC, Razor views, partials, and C# model bind
 
 CWeb/
 ├── Controllers/
-│ └── HomeController.cs
+│   └── HomeController.cs
 ├── Models/
-│ └── PlacesModel.cs
+│   └── PlacesModel.cs
 ├── Views/
-│ ├── Home/Index.cshtml
-│ ├── Shared/_PlaceCard.cshtml
-│ └── _ViewImports.cshtml
+│   ├── Home/
+│   │   └── Index.cshtml
+│   ├── Shared/
+│   │   └── _PlaceCard.cshtml
+│   └── _ViewImports.cshtml
 └── wwwroot/
-└── css, images, js...
+    ├── css/
+    ├── images/
+    └── js/
+
 
 
 ---
