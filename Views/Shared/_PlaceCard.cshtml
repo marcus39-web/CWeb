@@ -1,8 +1,16 @@
 ﻿@model CWeb.Models.PlacesModel
 
-<div class="card">
-    <img src="@Model.ImageURL" alt="@Model.Description" style="width:300px;" />
-    <div class="card-description">@Model.Description</div>
-    <div class="card-date">@Model.Date.ToShortDateString()</div>
+<div class="cards-wrapper">
+    <div class="glass-card place-card">
+        <div class="place-image">
+            <img src="@Model.ImageURL" alt="@Model.Description" />
+        </div>
+
+        <div class="place-content">
+            <p class="place-description">@Model.Description</p>
+            <p class="place-date">@Model.Date.ToShortDateString()</p>
+        </div>
+    </div>
 </div>
+
 

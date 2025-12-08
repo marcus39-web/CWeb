@@ -1,29 +1,29 @@
 ﻿@model CWeb.Models.PersonModel
 
-<div class="card">
-    <div class="container" title="@Model.Firstname @Model.Lastname">
-        <div class="card-description">
-            @Model.Firstname  @Model.Lastname
+<div class="glass-card person-card ">
+    <div class="person-header">
+        <div class="avatar">@Model.Firstname?[0]@Model.Lastname?[0]</div>
+        <div>
+            <h2>@Model.Firstname @Model.Lastname</h2>
+            <p>Geburtstag: @Model.Birthday.ToShortDateString()</p>
         </div>
-        <div class="card-date">
-            <label>
-                <b>Geburtstag:</b>
-                <span>@Model.Birthday.ToShortDateString()</span>
-            </label>
-        </div>
-        <div class="card-date">
-            <label>
-                <b>Adresse:</b>
-                <span>@Model.Adress?.Zip @Model.Adress?.City</span><br />
-                <span>@Model.Adress?.Street @Model.Adress?.No</span>
+    </div>
 
-            </label>
+    <div class="person-info">
+        <div class="info-row">
+            <span class="label">PLZ / Ort</span>
+            <span class="value">@Model.Adress?.Zip @Model.Adress?.City</span>
         </div>
-        <div class="card-date">
-            <label>
-                <b>Bundesland:</b>
-                <span>@Model.Adress?.FedState?.FedName</span>
-            </label>
+
+        <div class="info-row">
+            <span class="label">Straße / Nr.</span>
+            <span class="value">@Model.Adress?.Street @Model.Adress?.No</span>
+        </div>
+
+        <div class="info-row">
+            <span class="label">Bundesland</span>
+            <span class="value">@Model.Adress?.FedState?.FedName</span>
         </div>
     </div>
 </div>
+

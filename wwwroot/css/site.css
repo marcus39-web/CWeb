@@ -1,61 +1,239 @@
-html {
-  font-size: 14px;
+/* -------------------------------------------------- */
+/* GLOBAL RESET + DESIGN SYSTEM BASE                  */
+/* -------------------------------------------------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-@media (min-width: 768px) {
-  html {
+html {
+    font-family: 'Inter', sans-serif;
     font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    background: linear-gradient(135deg, #e9eef5 0%, #ffffff 100%);
+    color: #222;
+    padding-top: 20px;
+    padding-bottom: 40px;
 }
 
-.page-title {
-    font-size: 30px;
-    width: 100%;
-    text-align: center;
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: linear-gradient(135deg, #1a1c1f 0%, #111 100%);
+        color: #eee;
+    }
 }
 
-.card {
-    width: 350px;
-    margin: 20px;
-    padding: 10px;
-    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
-    border-radius: 10px;
-    background-color: lightblue;
-    background: linear-gradient( 45deg, rgba(218, 216, 255, 1) 0%, rgba(174, 174, 214, 1) 35%, rgba(120, 120, 180, 1) 100% );
-}
- 
-.card:hover {
-    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.8);
+/* Shared glass-card style for all card types */
+.glass-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12), 0 5px 10px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: fadeIn 0.45s ease;
 }
 
-.card-description {
-    font-size: 12px;
-    color: #ff0000;
-    font-weight: bold;
-    font-style: italic;
-    text-decoration: underline;
-    font-family: Arial, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    .glass-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.16), 0 8px 15px rgba(0,0,0,0.12);
+    }
+
+@media (prefers-color-scheme: dark) {
+    .glass-card {
+        background: rgba(32, 32, 32, 0.65);
+        color: #eee;
+    }
 }
 
-.card-date {
-    padding-left: 20px;
+/* -------------------------------------------------- */
+/* PERSON CARD                                         */
+/* -------------------------------------------------- */
+
+.person-card {
+    width: 380px;
+    padding: 28px;
 }
 
-.place-columns {
+.person-header {
     display: flex;
-    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+    .person-header h2 {
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+
+    .person-header p {
+        color: #666;
+    }
+
+@media (prefers-color-scheme: dark) {
+    .person-header p {
+        color: #aaa;
+    }
+}
+
+/* Avatar */
+.avatar {
+    width: 65px;
+    height: 65px;
+    background: linear-gradient(135deg, #4e8cff, #6c47ff);
+    color: white;
+    font-size: 1.6rem;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* Person Info */
+.person-info .info-row {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding: 12px 0;
+}
+
+.person-info .label {
+    font-size: 0.8rem;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #777;
+}
+
+.person-info .value {
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+    .person-info .label {
+        color: #bbb;
+    }
+}
+
+/* Footer Buttons */
+.card-footer {
+    margin-top: 22px;
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn-primary,
+.btn-secondary {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4e8cff, #6c47ff);
+    color: white;
+    box-shadow: 0 5px 12px rgba(78,140,255,0.4);
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 16px rgba(78,140,255,0.5);
+    }
+
+.btn-secondary {
+    background: #e3e6ea;
+    color: #222;
+}
+
+    .btn-secondary:hover {
+        background: #d8dde4;
+    }
+
+@media (prefers-color-scheme: dark) {
+    .btn-secondary {
+        background: #444;
+        color: #eee;
+    }
+
+        .btn-secondary:hover {
+            background: #555;
+        }
+}
+
+/* -------------------------------------------------- */
+/* PLACES CARD                                        */
+/* -------------------------------------------------- */
+
+.place-card {
+    width: 340px;
+}
+
+.place-image img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.place-content {
+    padding: 18px 22px;
+}
+
+.place-description {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.place-date {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+@media (prefers-color-scheme: dark) {
+    .place-description {
+        color: #e4e4e4;
+    }
+
+    .place-date {
+        color: #bbb;
+    }
+}
+
+/* -------------------------------------------------- */
+/* Animations                                          */
+/* -------------------------------------------------- */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cards-wrapper {
+    display: flex;
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
 }
