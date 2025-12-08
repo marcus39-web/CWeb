@@ -55,9 +55,9 @@ namespace CWeb.Models
         public DateTime Date { get; set; }
     }
 }
-
+```
 🖼️ Partial View (_PlaceCard.cshtml)
-
+```
 @model CWeb.Models.PlacesModel
 
 <div class="card">
@@ -65,9 +65,9 @@ namespace CWeb.Models
     <div class="card-description">@Model.Description</div>
     <div class="card-date">@Model.Date.ToShortDateString()</div>
 </div>
-
+```
 🏠 Main View (Index.cshtml)
-
+```
 @model IEnumerable<CWeb.Models.PlacesModel>
 
 <div class="text-center">
@@ -80,9 +80,9 @@ namespace CWeb.Models
         <partial name="_PlaceCard" model="item" />
     }
 </div>
-
+```
 🎮 Controller Example (HomeController.cs)
-
+```
 public IActionResult Index()
 {
     var places = new List<PlacesModel>
@@ -93,3 +93,4 @@ public IActionResult Index()
 
     return View(places);
 }
+```
