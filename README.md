@@ -35,8 +35,16 @@ CWeb/
 ├── Views/
 │   ├── Home/
 │   │   └── Index.cshtml
+│   │   └── Person.cshtml
+│   │   └── NewPerson.cshtml
+│   │   └── EditPerson.cshtml
+│   │   └── Privacy.cshtml
 │   ├── Shared/
+│   │   └── _Layout.cshtml
 │   │   └── _PlaceCard.cshtml
+│   │   └── _PersonCard.cshtml
+│   │   └── _NewPersonCard.cshtml
+│   │   └── _EditPersonCard_.cshtml
 │   └── _ViewImports.cshtml
 └── wwwroot/
     ├── css/
@@ -47,54 +55,17 @@ CWeb/
 
 ---
 
-## 📦 Model (`PlacesModel.cs`)
+## 📦 Model (`Place.cs`)
 
 ```csharp
 namespace CWeb.Models
 {
-    public class PlacesModel
+    public class Place
     {
-        public string Description { get; set; } = string.Empty;
-        public string ImageURL { get; set; } = string.Empty;
-        public DateTime Date { get; set; }
+        public string? Description { get; set; }
+        public string? ImageURL { get; set; }
+        public string? Date { get; set; }
     }
 }
-```
-🖼️ Partial View (_PlaceCard.cshtml)
-```
-@model CWeb.Models.PlacesModel
 
-<div class="card">
-    <img src="@Model.ImageURL" alt="@Model.Description" style="width:300px;" />
-    <div class="card-description">@Model.Description</div>
-    <div class="card-date">@Model.Date.ToShortDateString()</div>
-</div>
-```
-🏠 Main View (Index.cshtml)
-```
-@model IEnumerable<CWeb.Models.PlacesModel>
-
-<div class="text-center">
-    <h1 class="display-4">Urlaubsorte</h1>
-</div>
-
-<div class="place-columns">
-    @foreach (var item in Model)
-    {
-        <partial name="_PlaceCard" model="item" />
-    }
-</div>
-```
-🎮 Controller Example (HomeController.cs)
-```
-public IActionResult Index()
-{
-    var places = new List<PlacesModel>
-    {
-        new() { Description = "Sunny beach in Spain", ImageURL = "/images/spain_beach.jpg", Date = new DateTime(2023,6,12) },
-        new() { Description = "Mountains in Austria", ImageURL = "/images/austria_mountains.jpg", Date = new DateTime(2024,1,3) }
-    };
-
-    return View(places);
-}
 ```
