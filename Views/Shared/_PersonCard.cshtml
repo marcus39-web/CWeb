@@ -1,10 +1,12 @@
-﻿@model CWeb.Models.PersonModel
+﻿@* @model CWeb.Models.PersonModel *@
+@model dynamic
+
 
 <div class="glass-card person-card ">
     <div class="person-header">
-        <div class="avatar">@Model.Firstname?[0]@Model.Lastname?[0]</div>
+        <div class="avatar">@Model.FirstName?[0]@Model.LastName?[0]</div>
         <div>
-            <h2>@Model.Firstname @Model.Lastname</h2>
+            <h2>@Model.FirstName @Model.LastName</h2>
             <p>Geburtstag: @Model.Birthday.ToShortDateString()</p>
         </div>
     </div>
@@ -22,7 +24,7 @@
 
         <div class="info-row">
             <span class="label">Bundesland</span>
-            <span class="value">@Model.Adress?.FedState?.FedName</span>
+            <span class="value">@Model.Adress?.Fed?.FedName</span>
         </div>
     </div>
 </div>

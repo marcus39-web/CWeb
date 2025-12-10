@@ -1,5 +1,6 @@
 using CWeb.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 using System.Text.Json;
 
@@ -7,28 +8,37 @@ namespace CWeb.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly ILogger<HomeController> _logger;
-
-        public HomeController(ILogger<HomeController> logger)
+        private readonly PersonContext _personContext;
+        public HomeController(PersonContext personContext)
         {
-            _logger = logger;
+            _personContext = personContext; 
         }
+
 
         public IActionResult Index()
         {
-            string pathData = "Data/collection.json";
-            var jsonFile = System.IO.File.OpenRead(pathData);
-            var items = JsonSerializer.Deserialize < List<PlacesModel>>(jsonFile);
-            return View(items);
+            
+            return View();
         }
+
 
         public IActionResult Person()
         {
-            string pathData = "Data/adresses.json";
-            string jsonText = System.IO.File.ReadAllText(pathData, System.Text.Encoding.UTF8);
-            var items = JsonSerializer.Deserialize<List<PersonModel>>(jsonText);
-            return View(items);
+            // Use your DbContext
+            var persons = _personContext.People
+                .Include(p => p.Adress)
+                .ThenInclude(a => a.Fed)
+                .ToList();
+
+            return View(persons);
         }
+
+        public IActionResult NewPerson()
+        {
+
+            return View();
+        }
+
 
 
         public IActionResult Privacy()

@@ -1,14 +1,10 @@
 ﻿@{
     ViewData["Title"] = "Home Page";
 }
-@model IEnumerable<CWeb.Models.PlacesModel>
+
+
+
 
 <div class="text-center">
     <h1 class="display-4">Urlaubsorte</h1>
-</div>
-<div class="place-columns">
-    @foreach(var item in Model)
-    {
-        <partial name="_PlaceCard" model="item" />
-    }
 </div>
