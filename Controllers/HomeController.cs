@@ -69,5 +69,34 @@ namespace CWeb.Controllers
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult AddPerson(Person person)
+        {
+            if (ModelState.IsValid)
+            {
+                // Adresse der Person zuweisen, falls noch null
+                if (person.Adress != null)
+                {
+                    _personContext.Adresses.Add(person.Adress);
+                }
+
+                // Person speichern
+                _personContext.People.Add(person);
+
+                // Änderungen in DB speichern
+                _personContext.SaveChanges();
+
+                // Nach dem Hinzufügen zurück zur Personenliste
+                return RedirectToAction("Person");
+            }
+
+            // Wenn ModelState ungültig ist, zurück zum Formular
+            ViewBag.Fedstates = _personContext.Fedstates
+                                            .Select(f => new { f.FedId, f.FedName })
+                                            .ToList();
+            return View("NewPerson", person);
+        }
+
     }
 }
