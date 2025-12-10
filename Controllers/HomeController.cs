@@ -40,8 +40,9 @@ namespace CWeb.Controllers
             var persons = _personContext.People
                 .Include(p => p.Adress)
                 .ThenInclude(a => a.Fed)
+                .OrderBy(p => p.LastName)
+                .ThenBy(p => p.FirstName)
                 .ToList();
-
             return View(persons);
         }
 
@@ -51,7 +52,6 @@ namespace CWeb.Controllers
             ViewBag.Fedstates = _personContext.Fedstates
                                         .Select(f => new { f.FedId, f.FedName })
                                         .ToList();
-
             return View();
         }
 
@@ -86,6 +86,9 @@ namespace CWeb.Controllers
 
                 // Änderungen in DB speichern
                 _personContext.SaveChanges();
+
+                // Set success message
+                TempData["success"] = $"Die Person {person.FirstName} {person.LastName} wurde angelegt.";
 
                 // Nach dem Hinzufügen zurück zur Personenliste
                 return RedirectToAction("Person");
