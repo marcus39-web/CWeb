@@ -11,14 +11,26 @@ namespace CWeb.Controllers
         private readonly PersonContext _personContext;
         public HomeController(PersonContext personContext)
         {
-            _personContext = personContext; 
+            _personContext = personContext;
         }
 
 
         public IActionResult Index()
         {
-            
-            return View();
+
+            // Pfad zur JSON-Datei
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Data", "collection.json");
+
+            // JSON-Datei lesen
+            var jsonData = System.IO.File.ReadAllText(filePath);
+
+            // Deserialisieren
+            var places = JsonSerializer.Deserialize<List<Place>>(jsonData);
+
+            // Optional: Falls Place.Date als DateTime ist, konvertieren
+            // places = places.Select(p => new Place { Description = p.Description, ImageURL = p.ImageURL, Date = DateTime.Parse(p.Date) }).ToList();
+
+            return View(places);
         }
 
 
@@ -35,9 +47,14 @@ namespace CWeb.Controllers
 
         public IActionResult NewPerson()
         {
+            // Hole alle Bundesländer aus der DB
+            ViewBag.Fedstates = _personContext.Fedstates
+                                        .Select(f => new { f.FedId, f.FedName })
+                                        .ToList();
 
             return View();
         }
+
 
 
 
@@ -51,5 +68,6 @@ namespace CWeb.Controllers
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
+
     }
 }

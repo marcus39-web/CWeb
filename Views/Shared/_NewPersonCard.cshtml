@@ -57,7 +57,9 @@
             <h3 class="person-header" style="margin-top:20px;">Bundesland</h3>
             <div class="info-row">
                 <label class="label">Name</label>
-                <input class="value" asp-for="Adress.FedId" />
+                <select class="value" asp-for="Adress.FedId" asp-items="@(new SelectList(ViewBag.Fedstates, "FedId", "FedName"))">
+                    <option value="">Bitte wählen</option>
+                </select>
             </div>
         </div>
 
