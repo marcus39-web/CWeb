@@ -1,0 +1,75 @@
+﻿@model CWeb.Models.Person
+
+
+
+<div class="glass-card person-card">
+    <h3 class="person-header">Person bearbeiten</h3>
+    <form asp-action="EditPerson" method="post">
+        <input type="hidden" asp-for="PersonId"/>
+        <input type="hidden" asp-for="AdressId" />
+        <input type="hidden" asp-for="Adress.AdressId" />
+
+        @Html.AntiForgeryToken()
+
+        <div class="person-info">
+            <!-- Person-Grunddaten -->
+            <div class="info-row">
+                <label class="label">Vorname</label>
+                <input class="value" asp-for="FirstName" />
+            </div>
+
+            <div class="info-row">
+                <label class="label">Nachname</label>
+                <input class="value" asp-for="LastName" />
+            </div>
+
+            <div class="info-row">
+                <label class="label">Geburtstag</label>
+                <input class="value" type="date" asp-for="Birthday" />
+            </div>
+
+            <div class="info-row">
+                <label class="label">Geschlecht</label>
+                <select class="value" asp-for="Gender">
+                    <option value="">Bitte wählen</option>
+                    <option value="m">Männlich</option>
+                    <option value="w">Weiblich</option>
+                    <option value="d">Divers</option>
+                </select>
+            </div>
+
+            <!-- Adresse -->
+            <h3 class="person-header" style="margin-top:20px;">Adresse</h3>
+            <div class="info-row">
+                <label class="label">Straße</label>
+                <input class="value" asp-for="Adress.Street" />
+            </div>
+            <div class="info-row">
+                <label class="label">Hausnummer</label>
+                <input class="value" asp-for="Adress.No" />
+            </div>
+            <div class="info-row">
+                <label class="label">PLZ</label>
+                <input class="value" asp-for="Adress.Zip" />
+            </div>
+            <div class="info-row">
+                <label class="label">Stadt</label>
+                <input class="value" asp-for="Adress.City" />
+            </div>
+
+            <!-- Bundesland -->
+            <h3 class="person-header" style="margin-top:20px;">Bundesland</h3>
+            <div class="info-row">
+                <label class="label">Name</label>
+                <select class="value" asp-for="Adress.FedId" asp-items="@(new SelectList(ViewBag.Fedstates, "FedId", "FedName"))">
+                    <option value="">Bitte wählen</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <button type="submit" class="btn-primary">Ändern</button>
+            <a asp-action="Person" class="btn-secondary">Abbrechen</a>
+        </div>
+    </form>
+</div>

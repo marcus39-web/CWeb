@@ -9,6 +9,8 @@
             <h2>@Model.FirstName @Model.LastName</h2>
             <p>Geburtstag: @Model.Birthday.ToShortDateString()</p>
         </div>
+        <a asp-action="EditPerson" asp-controller="Home" asp-route-id="@Model.PersonId" style="text-decoration: none;">&#x270E;</a>
+        <a asp-action="DeletePerson" asp-controller="Home" asp-route-id="@Model.PersonId" style="text-decoration: none;">&#x1F5D1;</a>
     </div>
 
     <div class="person-info">

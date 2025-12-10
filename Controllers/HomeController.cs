@@ -101,5 +101,103 @@ namespace CWeb.Controllers
             return View("NewPerson", person);
         }
 
+        // GET: Show edit form
+        public IActionResult EditPerson(int id)
+        {
+            var person = _personContext.People
+                .Include(p => p.Adress)
+                .ThenInclude(a => a.Fed)
+                .FirstOrDefault(p => p.PersonId == id);
+
+            if (person == null)
+            {
+                return NotFound();
+            }
+
+            // Load Fedstates for dropdown
+            ViewBag.Fedstates = _personContext.Fedstates
+                                    .Select(f => new { f.FedId, f.FedName })
+                                    .ToList();
+
+            return View(person);
+        }
+
+        // POST: Save edits
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public IActionResult EditPerson(Person person)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    // Update the person and related address
+                    _personContext.People.Update(person);
+
+                    if (person.Adress != null)
+                    {
+                        _personContext.Adresses.Update(person.Adress);
+                    }
+
+                    _personContext.SaveChanges();
+
+                    TempData["success"] = $"Die Person {person.FirstName} {person.LastName} wurde aktualisiert.";
+
+                    return RedirectToAction("Person");
+                }
+                catch (DbUpdateException ex)
+                {
+                    // Optional: handle errors
+                    ModelState.AddModelError("", "Fehler beim Speichern der Änderungen: " + ex.Message);
+                }
+            }
+
+            // Reload Fedstates if ModelState is invalid
+            ViewBag.Fedstates = _personContext.Fedstates
+                                    .Select(f => new { f.FedId, f.FedName })
+                                    .ToList();
+
+            return View(person);
+        }
+
+        // GET or POST: Delete person
+        public IActionResult DeletePerson(int id)
+        {
+            // Find the person by ID including the address
+            var person = _personContext.People
+                                       .Include(p => p.Adress)
+                                       .FirstOrDefault(p => p.PersonId == id);
+
+            if (person == null)
+            {
+                return NotFound();
+            }
+
+            try
+            {
+                // Remove address first if it exists (FK constraints)
+                if (person.Adress != null)
+                {
+                    _personContext.Adresses.Remove(person.Adress);
+                }
+
+                // Remove person
+                _personContext.People.Remove(person);
+
+                // Save changes
+                _personContext.SaveChanges();
+
+                TempData["success"] = $"Die Person {person.FirstName} {person.LastName} wurde gelöscht.";
+
+                return RedirectToAction("Person");
+            }
+            catch (DbUpdateException ex)
+            {
+                TempData["error"] = "Fehler beim Löschen der Person: " + ex.Message;
+                return RedirectToAction("Person");
+            }
+        }
+
+
     }
 }

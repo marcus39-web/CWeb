@@ -27,7 +27,11 @@ CWeb/
 ├── Controllers/
 │   └── HomeController.cs
 ├── Models/
-│   └── PlacesModel.cs
+│   └── Adress.cs
+│   └── FedState.cs
+│   └── Place.cs
+│   └── Person.cs
+│   └── PersonContext.cs
 ├── Views/
 │   ├── Home/
 │   │   └── Index.cshtml
