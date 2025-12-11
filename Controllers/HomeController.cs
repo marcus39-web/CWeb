@@ -1,4 +1,5 @@
 using CWeb.Models;
+using CWeb.Models.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
@@ -9,15 +10,14 @@ namespace CWeb.Controllers
     public class HomeController : Controller
     {
         private readonly PersonContext _personContext;
+
         public HomeController(PersonContext personContext)
         {
             _personContext = personContext;
         }
 
-
         public IActionResult Index()
         {
-
             // Pfad zur JSON-Datei
             var filePath = Path.Combine(Directory.GetCurrentDirectory(), "Data", "collection.json");
 
@@ -33,29 +33,36 @@ namespace CWeb.Controllers
             return View(places);
         }
 
-
         public IActionResult Person()
         {
-            // Use your DbContext
             var persons = _personContext.People
                 .Include(p => p.Adress)
                 .ThenInclude(a => a.Fed)
+                .Include(p => p.Appointments)
                 .OrderBy(p => p.LastName)
                 .ThenBy(p => p.FirstName)
                 .ToList();
-            return View(persons);
+
+            var vmList = persons.Select(p => new PersonCreateViewModel
+            {
+                Person = p,
+                Adress = p.Adress,
+                Appointment = p.Appointments.FirstOrDefault() ?? new Appointment()
+            }).ToList();
+
+            return View(vmList);
         }
 
         public IActionResult NewPerson()
         {
-            // Hole alle Bundesländer aus der DB
-            ViewBag.Fedstates = _personContext.Fedstates
-                                        .Select(f => new { f.FedId, f.FedName })
-                                        .ToList();
-            return View();
+            var model = new PersonCreateViewModel
+            {
+                Fedstates = _personContext.Fedstates.ToList(),
+                People = _personContext.People.ToList()
+            };
+
+            return View(model);
         }
-
-
 
 
         public IActionResult Privacy()
@@ -71,94 +78,134 @@ namespace CWeb.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult AddPerson(Person person)
+        public IActionResult AddPerson(PersonCreateViewModel model)
         {
-            if (ModelState.IsValid)
+            if (!ModelState.IsValid)
             {
-                // Adresse der Person zuweisen, falls noch null
-                if (person.Adress != null)
-                {
-                    _personContext.Adresses.Add(person.Adress);
-                }
-
-                // Person speichern
-                _personContext.People.Add(person);
-
-                // Änderungen in DB speichern
-                _personContext.SaveChanges();
-
-                // Set success message
-                TempData["success"] = $"Die Person {person.FirstName} {person.LastName} wurde angelegt.";
-
-                // Nach dem Hinzufügen zurück zur Personenliste
-                return RedirectToAction("Person");
+                // Reload dropdowns
+                model.Fedstates = _personContext.Fedstates.ToList();
+                model.People = _personContext.People.ToList();
+                TempData["success"] = $"Die Person {model.Person.FirstName} {model.Person.LastName} wurde nicht angelegt.";
             }
 
-            // Wenn ModelState ungültig ist, zurück zum Formular
-            ViewBag.Fedstates = _personContext.Fedstates
-                                            .Select(f => new { f.FedId, f.FedName })
-                                            .ToList();
-            return View("NewPerson", person);
+            // 1. Link address to person
+            if (model.Adress != null)
+            {
+                _personContext.Adresses.Add(model.Adress);
+                _personContext.SaveChanges(); // get AdressId
+            }
+
+            model.Person.AdressId = model.Adress?.AdressId;
+            model.Person.Adress = model.Adress;
+
+            // 2. Save Person
+            _personContext.People.Add(model.Person);
+            _personContext.SaveChanges(); // get PersonId
+
+            // 3. Link appointment to person if there is a title
+            if (model.Appointment != null && !string.IsNullOrEmpty(model.Appointment.Title))
+            {
+                model.Appointment.PersonId = model.Person.PersonId;
+                _personContext.Appointments.Add(model.Appointment);
+                _personContext.SaveChanges();
+            }
+
+            TempData["success"] = $"Die Person {model.Person.FirstName} {model.Person.LastName} wurde angelegt.";
+
+            return RedirectToAction("Person");
         }
 
+
+
+
         // GET: Show edit form
+        // GET: Edit
         public IActionResult EditPerson(int id)
         {
             var person = _personContext.People
-                .Include(p => p.Adress)
-                .ThenInclude(a => a.Fed)
+                .Include(p => p.Adress) // OK
                 .FirstOrDefault(p => p.PersonId == id);
 
-            if (person == null)
+            var appointment = _personContext.Appointments
+                .FirstOrDefault(a => a.PersonId == id);
+
+            if (person == null) return NotFound();
+
+            var model = new PersonCreateViewModel
             {
-                return NotFound();
-            }
+                Person = person,
+                Adress = person.Adress ?? new Adress(),
+                Appointment = appointment ?? new Appointment
+                {
+                    StartTime = DateTime.Now,
+                    EndTime = DateTime.Now.AddHours(1)
+                },
+                Fedstates = _personContext.Fedstates.ToList(),
+                People = _personContext.People.ToList()
+            };
 
-            // Load Fedstates for dropdown
-            ViewBag.Fedstates = _personContext.Fedstates
-                                    .Select(f => new { f.FedId, f.FedName })
-                                    .ToList();
-
-            return View(person);
+            return View(model);
         }
+      
 
         // POST: Save edits
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult EditPerson(Person person)
+        public IActionResult EditPerson(PersonCreateViewModel model)
         {
-            if (ModelState.IsValid)
+            // Ensure nested objects exist
+            model.Person ??= new Person();
+            model.Adress ??= new Adress();
+            model.Appointment ??= new Appointment();
+
+            if (!ModelState.IsValid)
             {
-                try
+                foreach (var kvp in ModelState)
                 {
-                    // Update the person and related address
-                    _personContext.People.Update(person);
-
-                    if (person.Adress != null)
+                    var key = kvp.Key;
+                    var errors = kvp.Value.Errors;
+                    foreach (var err in errors)
                     {
-                        _personContext.Adresses.Update(person.Adress);
+                        Console.WriteLine($"Key: {key}, Error: {err.ErrorMessage}");
                     }
-
-                    _personContext.SaveChanges();
-
-                    TempData["success"] = $"Die Person {person.FirstName} {person.LastName} wurde aktualisiert.";
-
-                    return RedirectToAction("Person");
-                }
-                catch (DbUpdateException ex)
-                {
-                    // Optional: handle errors
-                    ModelState.AddModelError("", "Fehler beim Speichern der Änderungen: " + ex.Message);
                 }
             }
 
-            // Reload Fedstates if ModelState is invalid
-            ViewBag.Fedstates = _personContext.Fedstates
-                                    .Select(f => new { f.FedId, f.FedName })
-                                    .ToList();
+            // Update or add address
+            if (model.Adress != null)
+            {
+                if (model.Adress.AdressId > 0)
+                    _personContext.Adresses.Update(model.Adress);
+                else
+                    _personContext.Adresses.Add(model.Adress);
 
-            return View(person);
+                _personContext.SaveChanges();
+                model.Person.AdressId = model.Adress.AdressId;
+                model.Person.Adress = model.Adress;
+            }
+
+            // Update person
+            _personContext.People.Update(model.Person);
+            _personContext.SaveChanges();
+
+            // Update or add appointment
+            if (model.Appointment != null && !string.IsNullOrEmpty(model.Appointment.Title))
+            {
+                model.Appointment.PersonId = model.Person.PersonId;
+
+                if (model.Appointment.AppId > 0) // now this works
+                    _personContext.Appointments.Update(model.Appointment);
+                else
+                    _personContext.Appointments.Add(model.Appointment);
+
+                _personContext.SaveChanges();
+            }
+
+            TempData["success"] = $"Die Person {model.Person.FirstName} {model.Person.LastName} wurde aktualisiert.";
+
+            return RedirectToAction("Person");
         }
+
 
         // GET or POST: Delete person
         public IActionResult DeletePerson(int id)
@@ -170,25 +217,33 @@ namespace CWeb.Controllers
 
             if (person == null)
             {
-                return NotFound();
+                TempData["error"] = "Person nicht gefunden.";
+                return RedirectToAction("Person");
             }
 
             try
             {
-                // Remove address first if it exists (FK constraints)
+                // Remove associated appointment if it exists
+                var appointment = _personContext.Appointments
+                                                .FirstOrDefault(a => a.PersonId == id);
+                if (appointment != null)
+                {
+                    _personContext.Appointments.Remove(appointment);
+                }
+
+                // Remove address if it exists
                 if (person.Adress != null)
                 {
                     _personContext.Adresses.Remove(person.Adress);
                 }
 
-                // Remove person
+                // Remove the person
                 _personContext.People.Remove(person);
 
-                // Save changes
+                // Save all changes at once
                 _personContext.SaveChanges();
 
                 TempData["success"] = $"Die Person {person.FirstName} {person.LastName} wurde gelöscht.";
-
                 return RedirectToAction("Person");
             }
             catch (DbUpdateException ex)

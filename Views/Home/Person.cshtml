@@ -1,8 +1,10 @@
-﻿@model IEnumerable<CWeb.Models.Person>
+﻿@model IEnumerable<CWeb.Models.ViewModels.PersonCreateViewModel>
+
 <div>
     <a class="btn-new" asp-action="NewPerson" asp-controller="Home">Hinzufügen</a>
 </div>
 <hr />
+
 <!-- Success message -->
 @if (TempData["success"] != null)
 {
@@ -10,9 +12,10 @@
         @TempData["success"]
     </div>
 }
-<div class="place-columns">
-    @foreach (var item in Model)
+
+<div class="cards-wrapper">
+    @foreach (var vm in Model)
     {
-        <partial name="_PersonCard" model="item" />
+        @await Html.PartialAsync("_PersonCard", vm)
     }
 </div>

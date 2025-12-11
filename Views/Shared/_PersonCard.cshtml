@@ -1,33 +1,47 @@
-﻿@* @model CWeb.Models.PersonModel *@
-@model dynamic
+﻿@model CWeb.Models.ViewModels.PersonCreateViewModel
 
-
-<div class="glass-card person-card ">
+<div class="glass-card person-card">
     <div class="person-header">
-        <div class="avatar">@Model.FirstName?[0]@Model.LastName?[0]</div>
+        <div class="avatar">@Model.Person.FirstName?[0]@Model.Person.LastName?[0]</div>
         <div>
-            <h2>@Model.FirstName @Model.LastName</h2>
-            <p>Geburtstag: @Model.Birthday.ToShortDateString()</p>
+            <h2>@Model.Person.FirstName @Model.Person.LastName</h2>
+            <p>Geburtstag: @Model.Person.Birthday?.ToString("dd.MM.yyyy")</p>
         </div>
-        <a asp-action="EditPerson" asp-controller="Home" asp-route-id="@Model.PersonId" style="text-decoration: none;">&#x270E;</a>
-        <a asp-action="DeletePerson" asp-controller="Home" asp-route-id="@Model.PersonId" style="text-decoration: none;">&#x1F5D1;</a>
+        <a asp-action="EditPerson" asp-controller="Home" asp-route-id="@Model.Person.PersonId" style="text-decoration: none;">&#x270E;</a>
+        <a asp-action="DeletePerson" asp-controller="Home" asp-route-id="@Model.Person.PersonId" style="text-decoration: none;">&#x1F5D1;</a>
     </div>
 
     <div class="person-info">
+        <!-- Address -->
         <div class="info-row">
             <span class="label">PLZ / Ort</span>
-            <span class="value">@Model.Adress?.Zip @Model.Adress?.City</span>
+            <span class="value">@Model.Person.Adress?.Zip @Model.Person.Adress?.City</span>
         </div>
-
         <div class="info-row">
             <span class="label">Straße / Nr.</span>
-            <span class="value">@Model.Adress?.Street @Model.Adress?.No</span>
+            <span class="value">@Model.Person.Adress?.Street @Model.Person.Adress?.No</span>
         </div>
-
         <div class="info-row">
             <span class="label">Bundesland</span>
-            <span class="value">@Model.Adress?.Fed?.FedName</span>
+            <span class="value">@Model.Person.Adress?.Fed?.FedName</span>
         </div>
+
+        <!-- Appointment -->
+        @if (Model.Appointment != null && !string.IsNullOrEmpty(Model.Appointment.Title))
+        {
+            <div class="info-row" style="margin-top:10px; font-weight:bold;">Termin</div>
+
+            <div class="person-appointment">
+                <div><strong>@Model.Appointment.Title</strong></div>
+                @if (!string.IsNullOrEmpty(Model.Appointment.Description))
+                {
+                    <div>@Model.Appointment.Description</div>
+                }
+                <div>Treffpunkt: @Model.Appointment.Location</div>
+                <div>Datum: @Model.Appointment.StartTime?.ToString("dd.MM.yyyy")</div>
+                <div>Start: @Model.Appointment.StartTime?.ToString("HH:mm")</div>
+                <div>Ende: @Model.Appointment.EndTime?.ToString("HH:mm")</div>
+            </div>
+        }
     </div>
 </div>
-

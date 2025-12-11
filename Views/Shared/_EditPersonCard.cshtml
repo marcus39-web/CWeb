@@ -1,36 +1,32 @@
-﻿@model CWeb.Models.Person
-
-
+﻿@model CWeb.Models.ViewModels.PersonCreateViewModel
 
 <div class="glass-card person-card">
     <h3 class="person-header">Person bearbeiten</h3>
     <form asp-action="EditPerson" method="post">
-        <input type="hidden" asp-for="PersonId"/>
-        <input type="hidden" asp-for="AdressId" />
-        <input type="hidden" asp-for="Adress.AdressId" />
-
         @Html.AntiForgeryToken()
+
+        <!-- Hidden fields for IDs -->
+        <input type="hidden" asp-for="Person.PersonId" />
+        <input type="hidden" asp-for="Adress.AdressId" />
+        <input type="hidden" asp-for="Appointment.AppId" />
 
         <div class="person-info">
             <!-- Person-Grunddaten -->
             <div class="info-row">
                 <label class="label">Vorname</label>
-                <input class="value" asp-for="FirstName" />
+                <input class="value" asp-for="Person.FirstName" />
             </div>
-
             <div class="info-row">
                 <label class="label">Nachname</label>
-                <input class="value" asp-for="LastName" />
+                <input class="value" asp-for="Person.LastName" />
             </div>
-
             <div class="info-row">
                 <label class="label">Geburtstag</label>
-                <input class="value" type="date" asp-for="Birthday" />
+                <input class="value" asp-for="Person.Birthday" type="date" />
             </div>
-
             <div class="info-row">
                 <label class="label">Geschlecht</label>
-                <select class="value" asp-for="Gender">
+                <select class="value" asp-for="Person.Gender">
                     <option value="">Bitte wählen</option>
                     <option value="m">Männlich</option>
                     <option value="w">Weiblich</option>
@@ -56,14 +52,36 @@
                 <label class="label">Stadt</label>
                 <input class="value" asp-for="Adress.City" />
             </div>
-
-            <!-- Bundesland -->
-            <h3 class="person-header" style="margin-top:20px;">Bundesland</h3>
             <div class="info-row">
-                <label class="label">Name</label>
-                <select class="value" asp-for="Adress.FedId" asp-items="@(new SelectList(ViewBag.Fedstates, "FedId", "FedName"))">
+                <label class="label">Bundesland</label>
+                <select class="value" asp-for="Adress.FedId" asp-items="@(new SelectList(Model.Fedstates, "FedId", "FedName"))">
                     <option value="">Bitte wählen</option>
                 </select>
+            </div>
+
+            <!-- Termin -->
+            <h3 class="person-header" style="margin-top:20px;">Termin</h3>
+            <div class="info-row">
+                <label class="label">Titel</label>
+                <input class="value" asp-for="Appointment.Title" />
+            </div>
+            <div class="info-row">
+                <label class="label">Beschreibung</label>
+                <input class="value" asp-for="Appointment.Description" />
+            </div>
+            <div class="info-row">
+                <label class="label">Treffpunkt</label>
+                <input class="value" asp-for="Appointment.Location" />
+            </div>
+            <div class="info-row">
+                <label class="label">Start-Zeit</label>
+                <input asp-for="Appointment.StartTime" type="datetime-local"
+                       value="@( (Model.Appointment.StartTime ?? DateTime.Now).ToString("yyyy-MM-ddTHH:mm") )" />
+            </div>
+            <div class="info-row">
+                <label class="label">End-Zeit</label>
+                <input asp-for="Appointment.EndTime" type="datetime-local"
+                       value="@( (Model.Appointment.EndTime ?? DateTime.Now.AddHours(1)).ToString("yyyy-MM-ddTHH:mm") )" />
             </div>
         </div>
 

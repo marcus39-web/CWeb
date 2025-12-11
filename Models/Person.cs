@@ -18,4 +18,6 @@ public partial class Person
     public int? AdressId { get; set; }
 
     public virtual Adress? Adress { get; set; }
+
+    public virtual ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
 }

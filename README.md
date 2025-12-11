@@ -69,3 +69,9 @@ namespace CWeb.Models
 }
 
 ```
+
+## Scaffolding
+
+```
+dotnet ef dbcontext scaffold "Server=10.50.118.35,1433;Database=person;User Id=rain;Password=MyStrongPassword123;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -o Models
+````

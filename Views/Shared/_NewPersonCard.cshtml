@@ -1,5 +1,4 @@
-﻿@model CWeb.Models.Person
-
+﻿@model CWeb.Models.ViewModels.PersonCreateViewModel
 
 
 <div class="glass-card person-card">
@@ -11,22 +10,22 @@
             <!-- Person-Grunddaten -->
             <div class="info-row">
                 <label class="label">Vorname</label>
-                <input class="value" asp-for="FirstName" />
+                <input class="value" asp-for="Person.FirstName" />
             </div>
 
             <div class="info-row">
                 <label class="label">Nachname</label>
-                <input class="value" asp-for="LastName" />
+                <input class="value" asp-for="Person.LastName" />
             </div>
 
             <div class="info-row">
                 <label class="label">Geburtstag</label>
-                <input class="value" type="date" asp-for="Birthday" />
+                <input class="value" type="date" asp-for="Person.Birthday" />
             </div>
 
             <div class="info-row">
                 <label class="label">Geschlecht</label>
-                <select class="value" asp-for="Gender">
+                <select class="value" asp-for="Person.Gender">
                     <option value="">Bitte wählen</option>
                     <option value="m">Männlich</option>
                     <option value="w">Weiblich</option>
@@ -56,11 +55,38 @@
             <!-- Bundesland -->
             <h3 class="person-header" style="margin-top:20px;">Bundesland</h3>
             <div class="info-row">
-                <label class="label">Name</label>
-                <select class="value" asp-for="Adress.FedId" asp-items="@(new SelectList(ViewBag.Fedstates, "FedId", "FedName"))">
+                <label class="label">Bundesland</label>
+                <select class="value" asp-for="Adress.FedId" asp-items="@(new SelectList(Model.Fedstates, "FedId", "FedName"))">
                     <option value="">Bitte wählen</option>
                 </select>
             </div>
+
+            <!-- Termin -->
+            <h3 class="person-header" style="margin-top:20px;">Termin</h3>
+            <div class="info-row">
+                <label class="label">Title</label>
+                <input class="value" asp-for="Appointment.Title" />
+            </div>
+            <div class="info-row">
+                <label class="label">Beschreibung</label>
+                <input class="value" asp-for="Appointment.Description" />
+            </div>
+            <div class="info-row">
+                <label class="label">Treffpunkt</label>
+                <input class="value" asp-for="Appointment.Location" />
+            </div>
+            <div class="info-row">
+                <label class="label">Start-Zeit</label>
+                <input class="value" asp-for="Appointment.StartTime"
+                       type="datetime-local"
+                       value="@(Model.Appointment.StartTime?.ToString("yyyy-MM-ddTHH:mm") ?? DateTime.Now.ToString("yyyy-MM-ddTHH:mm"))" />
+            </div>
+            <div class="info-row">
+                <label class="label">End-Zeit</label>
+                <input class="value" asp-for="Appointment.EndTime"
+                       type="datetime-local"
+                       value="@(Model.Appointment.EndTime?.ToString("yyyy-MM-ddTHH:mm") ?? DateTime.Now.AddHours(1).ToString("yyyy-MM-ddTHH:mm"))" />
+            </div>            
         </div>
 
         <div class="card-footer">

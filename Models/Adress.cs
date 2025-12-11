@@ -19,5 +19,5 @@ public partial class Adress
 
     public virtual Fedstate? Fed { get; set; }
 
-    //public virtual ICollection<Person> People { get; set; } = new List<Person>();
+    public virtual ICollection<Person> People { get; set; } = new List<Person>();
 }
